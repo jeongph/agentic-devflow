@@ -25,9 +25,9 @@
    ```
    있으면 알리기만 한다. 닫거나 라벨을 붙이지 않는다 (사람이 판단할 일).
 
-5. 선례를 찾는다. `docs/history/_INDEX.md`가 있으면 핵심어로 `grep`해 3건 이내로 추려 읽는다. 인덱스 전체를 읽지 않는다.
+5. 선례를 찾는다. `docs/history/`가 있으면 핵심어가 나오는 이력 파일을 찾아 3건 이내로 추려 읽는다. 목차(`_INDEX.md`)는 없거나 갱신이 멈춘 것일 수 있어 기준으로 삼지 않는다.
    ```bash
-   grep -i "<핵심어>" docs/history/_INDEX.md | head -5
+   grep -rilF --include='*.md' --exclude='_INDEX.md' --exclude='index.md' --exclude='README.md' "<핵심어>" docs/history | sort -r | head -5
    ```
 
 ## 게이트
